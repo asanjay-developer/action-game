@@ -1,0 +1,309 @@
+/* Auction '25 — recap and resume gate */
+
+.recap-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 44px) clamp(14px, 3.5vw, 28px) 48px;
+  padding-left: max(clamp(14px, 3.5vw, 28px), env(safe-area-inset-left));
+  padding-right: max(clamp(14px, 3.5vw, 28px), env(safe-area-inset-right));
+}
+
+.recap-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: end;
+  margin-bottom: clamp(22px, 3.4vw, 34px);
+}
+
+.recap-hero__copy { animation: rise-in 0.35s ease both; }
+
+.recap-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.my-summary {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: rise-in 0.4s 0.06s ease both;
+  background:
+    radial-gradient(320px 180px at 100% 0%, var(--accent-soft), transparent 72%),
+    var(--surface);
+}
+
+.my-summary__team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-summary__team > div { min-width: 0; }
+
+.my-summary__team h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.02;
+  margin-top: 2px;
+}
+
+.my-summary__team p {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.my-summary__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.my-summary__stats div {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.my-summary__stats span {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.my-summary__stats strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.24rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.squad-card {
+  padding: 15px 15px 12px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rise-in 0.35s ease both;
+}
+
+.squad-card.is-mine {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+}
+
+.squad-card__head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.squad-card__title { min-width: 0; flex: 1; }
+
+.squad-card__title h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  line-height: 1.04;
+}
+
+.squad-card__title p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  gap: 1px;
+}
+
+.squad-card__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.squad-card__stats div {
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.squad-card__stats span {
+  font-size: 0.57rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.squad-card__stats strong {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.squad-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.squad-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.82rem;
+}
+
+.squad-list li:last-child { border-bottom: 0; }
+
+.squad-list__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.squad-list__price {
+  font-weight: 800;
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.recap-footnote {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Resume gate */
+.resume-page { justify-content: flex-start; }
+
+.resume-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px 64px;
+}
+
+.resume-card {
+  width: min(460px, 100%);
+  padding: clamp(24px, 5vw, 36px);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise-in 0.35s ease both;
+}
+
+.resume-card__mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  margin-bottom: 16px;
+  box-shadow: 0 12px 26px -12px rgba(243, 180, 34, 0.9);
+}
+
+.resume-card h1 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.resume-card .section-lead { margin-left: auto; margin-right: auto; }
+
+.resume-card__loader {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.resume-card__actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .recap-hero { grid-template-columns: 1fr; align-items: start; gap: 18px; }
+  .my-summary { max-width: 520px; }
+}
+
+@media (max-width: 700px) {
+  .recap-grid { grid-template-columns: 1fr; gap: 10px; }
+  .squad-card { padding: 13px 13px 10px; border-radius: 16px; }
+  .squad-card .team-badge { width: 42px !important; height: 42px !important; }
+  .my-summary { padding: 14px; border-radius: 20px; }
+}
+
+@media (max-width: 440px) {
+  .my-summary__stats,
+  .squad-card__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

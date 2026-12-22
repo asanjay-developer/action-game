@@ -1,0 +1,227 @@
+/* Auction '25 — design tokens, reset, typography */
+
+:root {
+  color-scheme: light;
+  --font-body: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+
+  --bg: #f2eee5;
+  --bg-deep: #eae4d7;
+  --surface: #fffdf8;
+  --surface-2: #f8f4ec;
+  --surface-3: #ede7db;
+  --ink: #181510;
+  --ink-2: #3c362e;
+  --muted: #6f695f;
+  --line: #e2dbce;
+  --line-strong: #c8beac;
+
+  --accent: #f3b422;
+  --accent-hover: #ffc640;
+  --accent-ink: #211805;
+  --accent-soft: #fdf0cd;
+  --accent-line: #ecd38b;
+
+  --danger: #c5352b;
+  --danger-bg: #fbe9e6;
+  --success: #177f51;
+  --success-bg: #e5f4ec;
+  --live: #d7372c;
+
+  --role-batter: #0b6b64;
+  --role-batter-bg: #dff1ee;
+  --role-wicketkeeper: #2955b3;
+  --role-wicketkeeper-bg: #e4ecfb;
+  --role-all-rounder: #8c5c00;
+  --role-all-rounder-bg: #faedcd;
+  --role-fast-bowler: #aa3529;
+  --role-fast-bowler-bg: #fae5e1;
+  --role-spinner: #6c32a0;
+  --role-spinner-bg: #efe4fa;
+
+  --shadow-sm: 0 1px 2px rgba(31, 25, 13, 0.05), 0 10px 26px -20px rgba(31, 25, 13, 0.3);
+  --shadow-md: 0 2px 4px rgba(31, 25, 13, 0.04), 0 26px 64px -34px rgba(45, 32, 6, 0.42);
+  --shadow-pop: 0 16px 50px -18px rgba(31, 25, 13, 0.35);
+
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --topbar-h: 60px;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0d11;
+  --bg-deep: #07090c;
+  --surface: #14171d;
+  --surface-2: #1b1f27;
+  --surface-3: #242933;
+  --ink: #f6f2e8;
+  --ink-2: #d3cec3;
+  --muted: #989daa;
+  --line: #272c36;
+  --line-strong: #3c4351;
+
+  --accent: #ffc43d;
+  --accent-hover: #ffd166;
+  --accent-ink: #221803;
+  --accent-soft: #32270f;
+  --accent-line: #594512;
+
+  --danger: #ff6b5e;
+  --danger-bg: #3a1a17;
+  --success: #46c98a;
+  --success-bg: #122e21;
+  --live: #ff5a4d;
+
+  --role-batter: #6bd5cb;
+  --role-batter-bg: #10312f;
+  --role-wicketkeeper: #8bb0ff;
+  --role-wicketkeeper-bg: #16233f;
+  --role-all-rounder: #f0c35e;
+  --role-all-rounder-bg: #33280f;
+  --role-fast-bowler: #ff9a8d;
+  --role-fast-bowler-bg: #3a1c18;
+  --role-spinner: #cda6ff;
+  --role-spinner-bg: #2b1b3d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -20px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 70px -36px rgba(0, 0, 0, 0.85);
+  --shadow-pop: 0 18px 54px -16px rgba(0, 0, 0, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+}
+
+img, svg {
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.page-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1100px 520px at 88% -8%, var(--accent-soft), transparent 62%),
+    radial-gradient(900px 480px at -8% 12%, var(--bg-deep), transparent 60%),
+    var(--bg);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes live-ping {
+  0% { box-shadow: 0 0 0 0 rgba(215, 55, 44, 0.55); }
+  100% { box-shadow: 0 0 0 8px rgba(215, 55, 44, 0); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.82) rotate(-4deg); }
+  65% { transform: scale(1.04) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
